@@ -1,0 +1,207 @@
+### ========================================
+### Trade API Test Collection
+### Base URL: http://localhost:8080
+### ========================================
+
+### ========================================
+### POST /trades - Create new trades
+### ========================================
+
+### Create Trade 1 - Buy order
+POST http://localhost:8080/trades
+Content-Type: application/json
+
+{
+  "type": "buy",
+  "userId": 23,
+  "symbol": "ABX",
+  "shares": 30,
+  "price": 134,
+  "timestamp": 1531522701000
+}
+
+### Create Trade 2 - Sell order
+POST http://localhost:8080/trades
+Content-Type: application/json
+
+{
+  "type": "sell",
+  "userId": 122,
+  "symbol": "XYZ",
+  "shares": 50,
+  "price": 200,
+  "timestamp": 1531522702000
+}
+
+### Create Trade 3 - Buy order for different user
+POST http://localhost:8080/trades
+Content-Type: application/json
+
+{
+  "type": "buy",
+  "userId": 122,
+  "symbol": "AAPL",
+  "shares": 100,
+  "price": 150,
+  "timestamp": 1531522703000
+}
+
+### Create Trade 4 - Sell order
+POST http://localhost:8080/trades
+Content-Type: application/json
+
+{
+  "type": "sell",
+  "userId": 23,
+  "symbol": "GOOGL",
+  "shares": 25,
+  "price": 2500,
+  "timestamp": 1531522704000
+}
+
+### Create Trade 5 - Buy order with high volume
+POST http://localhost:8080/trades
+Content-Type: application/json
+
+{
+  "type": "buy",
+  "userId": 456,
+  "symbol": "TSLA",
+  "shares": 500,
+  "price": 800,
+  "timestamp": 1531522705000
+}
+
+### Create Trade 6 - Sell order
+POST http://localhost:8080/trades
+Content-Type: application/json
+
+{
+  "type": "sell",
+  "userId": 456,
+  "symbol": "MSFT",
+  "shares": 75,
+  "price": 300,
+  "timestamp": 1531522706000
+}
+
+### ========================================
+### GET /trades - Get all trades
+### ========================================
+
+### Get all trades (should return all trades ordered by ID)
+GET http://localhost:8080/trades
+
+### ========================================
+### GET /trades - Filter by type
+### ========================================
+
+### Get all buy orders
+GET http://localhost:8080/trades?type=buy
+
+### Get all sell orders
+GET http://localhost:8080/trades?type=sell
+
+### ========================================
+### GET /trades - Filter by userId
+### ========================================
+
+### Get all trades for user 23
+GET http://localhost:8080/trades?userId=23
+
+### Get all trades for user 122
+GET http://localhost:8080/trades?userId=122
+
+### Get all trades for user 456
+GET http://localhost:8080/trades?userId=456
+
+### ========================================
+### GET /trades - Filter by type AND userId
+### ========================================
+
+### Get buy orders for user 23
+GET http://localhost:8080/trades?type=buy&userId=23
+
+### Get sell orders for user 122
+GET http://localhost:8080/trades?type=sell&userId=122
+
+### Get buy orders for user 456
+GET http://localhost:8080/trades?type=buy&userId=456
+
+### ========================================
+### GET /trades/{id} - Get specific trade by ID
+### ========================================
+
+### Get trade with ID 1
+GET http://localhost:8080/trades/1
+
+### Get trade with ID 2
+GET http://localhost:8080/trades/2
+
+### Get trade with ID 3
+GET http://localhost:8080/trades/3
+
+### Get non-existent trade (should return 404)
+GET http://localhost:8080/trades/999
+
+### ========================================
+### DELETE /trades/{id} - Should return 405 Method Not Allowed
+### ========================================
+
+### Attempt to delete trade 1 (should return 405)
+DELETE http://localhost:8080/trades/1
+
+### ========================================
+### PUT /trades/{id} - Should return 405 Method Not Allowed
+### ========================================
+
+### Attempt to update trade 1 (should return 405)
+PUT http://localhost:8080/trades/1
+Content-Type: application/json
+
+{
+  "type": "buy",
+  "userId": 23,
+  "symbol": "ABX",
+  "shares": 35,
+  "price": 140,
+  "timestamp": 1531522701000
+}
+
+### ========================================
+### PATCH /trades/{id} - Should return 405 Method Not Allowed
+### ========================================
+
+### Attempt to patch trade 1 (should return 405)
+PATCH http://localhost:8080/trades/1
+Content-Type: application/json
+
+{
+  "shares": 40
+}
+
+### ========================================
+### Additional Test Cases
+### ========================================
+
+### Create trade with minimal data
+POST http://localhost:8080/trades
+Content-Type: application/json
+
+{
+  "type": "buy",
+  "userId": 999,
+  "symbol": "TEST",
+  "shares": 10,
+  "price": 100,
+  "timestamp": 1531522700000
+}
+
+### Get trades for non-existent user (should return empty array)
+GET http://localhost:8080/trades?userId=999
+
+### Get trades with non-existent type (should return empty array)
+GET http://localhost:8080/trades?type=invalid
+
+### Get trades with both filters (no match expected)
+GET http://localhost:8080/trades?type=buy&userId=9999

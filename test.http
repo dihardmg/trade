@@ -205,3 +205,216 @@ GET http://localhost:8080/trades?type=invalid
 
 ### Get trades with both filters (no match expected)
 GET http://localhost:8080/trades?type=buy&userId=9999
+
+### ========================================
+### Product API Tests
+### ========================================
+
+### POST /product - Create new products
+### ========================================
+
+### Create Product 1
+POST http://localhost:8080/product
+Content-Type: application/json
+
+{
+  "name": "Laptop",
+  "description": "High-performance laptop for developers 1"
+}
+
+### Create Product 2
+POST http://localhost:8080/product
+Content-Type: application/json
+
+{
+  "name": "Mouse",
+  "description": "Wireless gaming mouse"
+}
+
+### Create Product 3
+POST http://localhost:8080/product
+Content-Type: application/json
+
+{
+  "name": "Keyboard",
+  "description": "Mechanical keyboard with RGB lighting"
+}
+
+### Create Product 4
+POST http://localhost:8080/product
+Content-Type: application/json
+
+{
+  "name": "Monitor",
+  "description": "27-inch 4K UHD monitor"
+}
+
+### Create Product 5
+POST http://localhost:8080/product
+Content-Type: application/json
+
+{
+  "name": "Headphones",
+  "description": "Noise-cancelling wireless headphones"
+}
+
+### ========================================
+### GET /product - Get all products
+### ========================================
+
+### Get all products
+GET http://localhost:8080/product
+
+### ========================================
+### GET /product - Filter by name
+### ========================================
+
+### Get products by name (Laptop)
+GET http://localhost:8080/product?name=lap
+
+### Get products by name (Mouse)
+GET http://localhost:8080/product?name=use
+
+### ========================================
+### GET /product - Filter by productId
+### ========================================
+
+### Get product by productId
+GET http://localhost:8080/product?productId=as
+
+### Get product by productId
+GET http://localhost:8080/product?productId=1
+
+### ========================================
+### GET /product - Filter by name AND productId
+### ========================================
+
+### Get product by both filters
+GET http://localhost:8080/product?name=lap
+
+### Get product by both filters
+GET http://localhost:8080/product?name=top&productId=11
+
+### ========================================
+### GET /product/{id} - Get specific product by ID
+### ========================================
+
+### Get product with ID 1
+GET http://localhost:8080/product/id/1
+
+### Get product with ID 2
+GET http://localhost:8080/product/12
+
+### Get product with ID 3
+GET http://localhost:8080/product/id/3
+
+### Get non-existent product (should return 404)
+GET http://localhost:8080/product/id/999
+
+### ========================================
+### Additional Product Test Cases
+### ========================================
+
+### Create product with minimal data
+POST http://localhost:8080/product
+Content-Type: application/json
+
+{
+  "name": "USB Cable",
+  "description": "USB-C charging cable"
+}
+
+### Get products with non-existent name (should return empty array)
+GET http://localhost:8080/product?name=NonExistent
+
+### Get products with non-existent productId (should return empty array)
+GET http://localhost:8080/product?productId=9999
+
+### ========================================
+### GET /productCustom - Get products with custom response (id + name only)
+### ========================================
+
+### Get all products with custom DTO response
+GET http://localhost:8080/productCustom
+
+### ========================================
+### PUT /product/{id} - Update product
+### ========================================
+
+### Update product with ID 1
+PUT http://localhost:8080/product/1
+Content-Type: application/json
+
+{
+  "name": "Laptop Pro",
+  "description": "High-performance laptop for developers - Updated"
+}
+
+### Update product with ID 2
+PUT http://localhost:8080/product/20
+Content-Type: application/json
+
+{
+  "name": "Gaming Mouse didik",
+  "description": "Wireless gaming mouse with RGB lighting"
+}
+
+### Update non-existent product (should return 404)
+PUT http://localhost:8080/product/999
+Content-Type: application/json
+
+{
+  "name": "Test Product",
+  "description": "This should fail"
+}
+
+### ========================================
+### DELETE /product/{id} - Delete product
+### ========================================
+
+### Delete product with ID 5
+DELETE http://localhost:8080/product/5
+
+### Delete product with ID 6
+DELETE http://localhost:8080/product/6
+
+### Delete non-existent product (should return 404)
+DELETE http://localhost:8080/product/999
+
+### ========================================
+### DELETE /product - Delete all products
+### ========================================
+
+### Delete all products
+DELETE http://localhost:8080/product
+
+### ========================================
+### Test complete flow: Create -> Read -> Update -> Delete
+### ========================================
+
+### Step 1: Create a new product
+POST http://localhost:8080/product
+Content-Type: application/json
+
+{
+  "name": "Test Product",
+  "description": "This is a test product"
+}
+
+### Step 2: Read the created product (assuming ID is 10)
+GET http://localhost:8080/product/10
+
+### Step 3: Update the product
+PUT http://localhost:8080/product/1
+Content-Type: application/json
+
+{
+  "name": "Updated Test Product",
+  "description": "This product has been updated"
+}
+
+### Step 4: Delete the product
+DELETE http://localhost:8080/product/
+
+### Step 5: Verify deletion (should return 404)
+GET http://localhost:8080/product
